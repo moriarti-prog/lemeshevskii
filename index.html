@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Мориарти — Личное обращение</title>
+
+  <!-- Профессиональные шрифты: элегантный serif + чистый sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome для иконок (профессионально) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #111111;
+      --bg-elevated: #161616;
+      --text-primary: #e8e6e3;
+      --text-secondary: #98958f;
+      --text-muted: #6b6862;
+      --accent: #c9a959; /* приглушенное золото — элегантность */
+      --accent-hover: #dbb96e;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --border-strong: rgba(255, 255, 255, 0.1);
+      --danger: #a03d3d;
+      --shadow-lg: 0 30px 60px -15px rgba(0, 0, 0, 0.8);
+      --transition-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-image: 
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.015) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.005) 3px, rgba(255,255,255,0.005) 4px);
+    }
+
+    /* Плавное появление */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slowPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .container {
+      max-width: 840px;
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: fadeUp 1.2s var(--transition-smooth) forwards;
+      overflow: hidden;
+    }
+
+    /* Тонкая верхняя линия-акцент */
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.7;
+    }
+
+    /* Внутренний контент */
+    .content {
+      padding: 4rem 4rem 3rem;
+    }
+
+    /* Шапка с иконкой и заголовком */
+    .header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    .header-icon {
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      display: inline-block;
+      animation: slowPulse 3s ease-in-out infinite;
+    }
+
+    .header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 2.8rem;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .header .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--accent);
+      margin: 1.5rem auto 0;
+      opacity: 0.6;
+    }
+
+    /* Адресат */
+    .addressee {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .addressee strong {
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+    }
+
+    /* Видео-контейнер */
+    .video-wrapper {
+      position: relative;
+      margin-bottom: 2.8rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.4s var(--transition-smooth);
+      overflow: hidden;
+    }
+
+    .video-wrapper:hover {
+      border-color: rgba(201, 169, 89, 0.4);
+    }
+
+    .video-wrapper::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .video-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .play-icon {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--text-primary);
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+      transition: all 0.4s var(--transition-smooth);
+    }
+
+    .video-wrapper:hover .play-icon {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0,0,0,0.6);
+      transform: scale(1.05);
+    }
+
+    .video-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+    }
+
+    .video-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Текстовый блок */
+    .message {
+      margin-bottom: 2.8rem;
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid rgba(201, 169, 89, 0.3);
+    }
+
+    .message p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+
+    .message p + p {
+      margin-top: 0.8rem;
+    }
+
+    .message .highlight {
+      color: var(--text-primary);
+      font-weight: 500;
+      font-style: normal;
+      letter-spacing: 0.04em;
+    }
+
+    /* Подпись */
+    .signature {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .signature-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .signature-text {
+      flex: 1;
+    }
+
+    .signature-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      letter-spacing: 0.08em;
+    }
+
+    .signature-role {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Нижняя панель */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .footer-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .footer-item i {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: slowPulse 2s ease-in-out infinite;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+      .content {
+        padding: 2.5rem 1.8rem 2rem;
+      }
+      .header h1 {
+        font-size: 2rem;
+      }
+      .header .subtitle {
+        font-size: 1rem;
+      }
+      .message p {
+        font-size: 1.1rem;
+      }
+      .play-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .content {
+        padding: 2rem 1.2rem 1.5rem;
+      }
+      .header h1 {
+        font-size: 1.6rem;
+      }
+      .addressee {
+        font-size: 0.75rem;
+      }
+      .addressee strong {
+        font-size: 0.9rem;
+      }
+      .footer {
+        flex-direction: column;
+        gap: 0.8rem;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="content">
+      
+      <!-- Шапка -->
+      <div class="header">
+        <div class="header-icon">
+          <i class="fa-solid fa-chess-king"></i>
+        </div>
+        <h1>Мориарти</h1>
+        <div class="subtitle">личное обращение</div>
+        <div class="divider"></div>
+      </div>
+
+      <!-- Адресат -->
+      <div class="addressee">
+        Для <strong>Александра Лемешевского</strong> · конфиденциально
+      </div>
+
+      <!-- Видео-контейнер (заглушка) -->
+      <div class="video-wrapper" id="videoTrigger" title="Воспроизвести обращение">
+        <div class="video-placeholder">
+          <div class="play-icon">
+            <i class="fa-solid fa-play"></i>
+          </div>
+          <div class="video-label">Видео-обращение ожидает</div>
+          <div class="video-meta">Длительность: 03:47 · Зашифровано</div>
+        </div>
+      </div>
+
+      <!-- Сообщение -->
+      <div class="message">
+        <p>
+          Александр, ты ведь чувствовал, что всё идёт слишком гладко.
+          Мир упростился до банальных алгоритмов, а люди стали
+          предсказуемы до тошноты. Но всегда есть <span class="highlight">исключения</span>.
+        </p>
+        <p>
+          Это не угроза. Это — <span class="highlight">приглашение</span>.
+          К разговору, который давно назрел. Без свидетелей.
+          Без масок. Только ты и я.
+        </p>
+      </div>
+
+      <!-- Подпись -->
+      <div class="signature">
+        <div class="signature-avatar">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+        <div class="signature-text">
+          <div class="signature-name">Джеймс Мориарти</div>
+          <div class="signature-role">Консультант по сложным вопросам</div>
+        </div>
+      </div>
+
+      <!-- Нижняя панель -->
+      <div class="footer">
+        <div class="footer-item">
+          <span class="status-dot"></span>
+          <span>Канал защищён</span>
+        </div>
+        <div class="footer-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>AES-256 · TOR</span>
+        </div>
+        <div class="footer-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Лондон, 221B</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Минимальный JS для интерактивности -->
+  <script>
+    (function() {
+      const videoTrigger = document.getElementById('videoTrigger');
+      
+      if (videoTrigger) {
+        videoTrigger.addEventListener('click', function() {
+          const label = this.querySelector('.video-label');
+          const meta = this.querySelector('.video-meta');
+          const playIcon = this.querySelector('.play-icon i');
+          
+          if (label) {
+            label.textContent = 'Загрузка обращения...';
+            label.style.color = '#c9a959';
+          }
+          if (meta) {
+            meta.textContent = 'Расшифровка ключа...';
+          }
+          if (playIcon) {
+            playIcon.className = 'fa-solid fa-spinner fa-spin';
+          }
+          
+          // Имитация "подключения"
+          setTimeout(() => {
+            if (label) {
+              label.textContent = 'Обращение готово к просмотру';
+              label.style.color = '#98958f';
+            }
+            if (meta) {
+              meta.textContent = 'Нажмите для воспроизведения';
+            }
+            if (playIcon) {
+              playIcon.className = 'fa-solid fa-play';
+            }
+          }, 2000);
+        });
+      }
+
+      // Тонкая анимация при наведении на контейнер
+      const container = document.querySelector('.container');
+      if (container) {
+        container.addEventListener('mouseenter', function() {
+          this.style.transition = 'box-shadow 0.6s cubic-bezier(0.25, 1, 0.5, 1)';
+          this.style.boxShadow = '0 40px 80px -20px rgba(0,0,0,0.9), 0 0 40px rgba(201,169,89,0.05)';
+        });
+        container.addEventListener('mouseleave', function() {
+          this.style.boxShadow = '0 30px 60px -15px rgba(0,0,0,0.8)';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
